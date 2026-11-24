@@ -792,7 +792,7 @@ const Auth = () => {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Senha"
               required
-              minLength={4}
+              minLength={8}
               className={inputClass}
             />
           </div>

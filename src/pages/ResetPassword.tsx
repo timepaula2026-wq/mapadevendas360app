@@ -13,7 +13,7 @@ const translateResetError = (raw: string) => {
     return "Link expirado ou inválido. Solicite uma nova recuperação de senha.";
   }
   if (msg.includes("password") && msg.includes("characters")) {
-    return "A senha deve ter pelo menos 6 caracteres.";
+    return "A senha deve ter pelo menos 8 caracteres.";
   }
   return raw;
 };
@@ -118,8 +118,8 @@ const ResetPassword = () => {
       return;
     }
 
-    if (password.length < 6) {
-      toast({ title: "Erro", description: "A senha deve ter pelo menos 6 caracteres.", variant: "destructive" });
+    if (password.length < 8) {
+      toast({ title: "Erro", description: "A senha deve ter pelo menos 8 caracteres.", variant: "destructive" });
       return;
     }
 
@@ -201,7 +201,7 @@ const ResetPassword = () => {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Nova senha"
               required
-              minLength={6}
+              minLength={8}
               className="w-full bg-secondary rounded-xl pl-11 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
             />
           </div>
@@ -214,7 +214,7 @@ const ResetPassword = () => {
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirmar nova senha"
               required
-              minLength={6}
+              minLength={8}
               className="w-full bg-secondary rounded-xl pl-11 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
             />
           </div>

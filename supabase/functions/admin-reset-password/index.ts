@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
     }
 
     const newPassword: string =
-      password && String(password).length >= 6 ? String(password) : "123456";
+      password && String(password).length >= 8 ? String(password) : "Mudar@123";
 
     // Redefine a senha no Supabase Auth
     const { error: updErr } = await admin.auth.admin.updateUserById(target_user_id, {

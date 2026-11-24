@@ -333,17 +333,17 @@ const AdminUserApproval = () => {
 
   const handleResetPassword = async (u: UserProfile) => {
     const ok = window.confirm(
-      `Resetar a senha de "${u.display_name || u.email}" para 123456?`,
+      `Resetar a senha de "${u.display_name || u.email}" para Mudar@123?`,
     );
     if (!ok) return;
     const { data, error } = await supabase.functions.invoke("admin-reset-password", {
-      body: { target_user_id: u.user_id, password: "123456" },
+      body: { target_user_id: u.user_id, password: "Mudar@123" },
     });
     if (error || (data as any)?.error) {
       toast.error((data as any)?.error || error?.message || "Erro ao resetar senha");
       return;
     }
-    toast.success("Senha redefinida para 123456");
+    toast.success("Senha redefinida para Mudar@123");
   };
 
   const toggleSelected = (userId: string) => {
@@ -433,7 +433,7 @@ const AdminUserApproval = () => {
     const ids = Array.from(selectedIds);
     if (ids.length === 0) return;
     const ok = window.confirm(
-      `Resetar a senha de ${ids.length} usuário(s) selecionado(s) para 123456?`,
+      `Resetar a senha de ${ids.length} usuário(s) selecionado(s) para Mudar@123?`,
     );
     if (!ok) return;
     setBulkResetting(true);
@@ -442,7 +442,7 @@ const AdminUserApproval = () => {
     for (const uid of ids) {
       try {
         const { data, error } = await supabase.functions.invoke("admin-reset-password", {
-          body: { target_user_id: uid, password: "123456" },
+          body: { target_user_id: uid, password: "Mudar@123" },
         });
         if (error || (data as any)?.error) failCount++;
         else okCount++;
@@ -452,7 +452,7 @@ const AdminUserApproval = () => {
     }
     setBulkResetting(false);
     clearSelection();
-    if (failCount === 0) toast.success(`${okCount} senha(s) redefinida(s) para 123456`);
+    if (failCount === 0) toast.success(`${okCount} senha(s) redefinida(s) para Mudar@123`);
     else toast.warning(`${okCount} OK, ${failCount} falha(s)`);
   };
 
@@ -936,7 +936,7 @@ const AdminUserApproval = () => {
                   <button
                     onClick={() => handleResetPassword(u)}
                     className="p-1.5 text-primary hover:bg-primary/10 rounded"
-                    title="Resetar senha para 123456"
+                    title="Resetar senha para Mudar@123"
                   >
                     <KeyRound className="w-4 h-4" />
                   </button>
