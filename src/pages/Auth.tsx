@@ -798,14 +798,7 @@ const Auth = () => {
           </div>
 
           {isLogin && (
-            <div className="flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => setPrimeiroAcessoMode(true)}
-                className="text-xs font-semibold text-orange-400 hover:underline"
-              >
-                Primeiro acesso
-              </button>
+            <div className="flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => setForgotMode(true)}
