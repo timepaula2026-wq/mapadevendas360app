@@ -89,7 +89,7 @@ export default function AdminManualUserCreate({ onCreated }: Props) {
       const { data, error } = await supabase.functions.invoke("bulk-import-users", {
         body: {
           rows: [{ ...form, email: finalEmail, roles }],
-          password: "123456",
+          password: "12345678",
         },
       });
       if (error) throw error;
@@ -98,7 +98,7 @@ export default function AdminManualUserCreate({ onCreated }: Props) {
         toast.error(r?.message || "Falha ao cadastrar");
       } else {
         toast.success(
-          r.status === "created" ? "Usuário criado (senha 123456)" : "Usuário atualizado",
+          r.status === "created" ? "Usuário criado (senha 12345678)" : "Usuário atualizado",
         );
         reset();
         setOpen(false);
@@ -122,7 +122,7 @@ export default function AdminManualUserCreate({ onCreated }: Props) {
         <DialogHeader>
           <DialogTitle>Cadastrar novo usuário</DialogTitle>
           <DialogDescription>
-            Senha provisória <b>123456</b>. O usuário definirá a senha no primeiro acesso.
+            Senha provisória <b>12345678</b>. O usuário definirá a senha no primeiro acesso.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 max-h-[70vh] overflow-y-auto pr-1">
