@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import SectionContentList from "@/components/SectionContentList";
 import SectionSwitcherBar from "@/components/SectionSwitcherBar";
 import AgendaOnlineBlock from "@/components/AgendaOnlineBlock";
+import Ajuda360Chat from "@/components/Ajuda360Chat";
 
 const GestaoEquipe = () => {
   const navigate = useNavigate();
@@ -23,6 +24,11 @@ const GestaoEquipe = () => {
 
       <div className="px-5 mt-6 space-y-4">
         <SectionSwitcherBar activeId="equipe" />
+        {/* Ajuda 360: dúvidas do sistema e consultas de prévia, PJ, categoria e entrevistas */}
+        <div>
+          <h2 className="text-sm font-semibold text-foreground mb-3">Dúvidas do Gestão 360</h2>
+          <Ajuda360Chat />
+        </div>
         {/* Agenda Online no topo */}
         <div>
           <h2 className="text-sm font-semibold text-foreground mb-3">Agenda Online</h2>
