@@ -25,6 +25,9 @@ describe("Ajuda 360 — base do tutorial e chamados", () => {
     expect(detectarConsulta("qual a categoria do vendedor Carlos Lima")).toMatchObject({ tipo: "consultor", foco: "categoria", nome: "Carlos Lima" });
     expect(detectarConsulta("o Pedro Alves foi aprovado?")).toMatchObject({ foco: "previa", nome: "Pedro Alves" });
     expect(detectarConsulta("status da prévia")).toMatchObject({ tipo: "consultor", nome: "" });
+    expect(detectarConsulta("Categoria do vendedor igor")).toMatchObject({ tipo: "consultor", foco: "categoria", nome: "igor" });
+    expect(detectarConsulta("categoria do igor")).toMatchObject({ foco: "categoria", nome: "igor" });
+    expect(detectarConsulta("status pj do carlos")).toMatchObject({ foco: "pj", nome: "carlos" });
   });
 
   it("perguntas gerais continuam no FAQ", () => {

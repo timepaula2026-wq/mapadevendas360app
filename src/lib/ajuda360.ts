@@ -304,13 +304,14 @@ export function detectarConsulta(texto: string): Consulta | null {
   const focoHit = CONSULTOR_FOCOS.find((f) => f.re.test(n));
   if (!focoHit) return null;
   // Pergunta geral ("quando a prévia é enviada?", "como funciona o PJ?") vai para o FAQ.
-  if (/\b(quando|como|prazo|prazos|o que|pode|precisa|regra|regras|funciona|onde|significa|gratuita|incentivo|renovacao|renovar)\b/.test(n) && !/\bstatus\b/.test(n)) {
+  if (/\b(quando|como|prazo|prazos|o que|pode|precisa|regra|regras|funciona|onde|significa|gratuita|incentivo|renovacao|renovar|comissao|abertura|abrir|enviada|enviado|mudar|mudanca)\b/.test(n) && !/\bstatus\b/.test(n)) {
     return null;
   }
   const nome = extrairNome(texto);
   const palavras = nome.split(" ").filter((w) => w.length >= 2);
-  const temMaiuscula = palavras.some((w) => /^[A-ZÀ-Ý]/.test(w));
-  if (/\bstatus\b/.test(n) || palavras.length >= 2 || temMaiuscula) {
+  const mencionaPessoa = /\b(vendedor|vendedora|consultor|consultora|candidato|candidata|status)\b/.test(n);
+  // Basta um nome (ex.: "Categoria do vendedor igor"); sem nome, só pergunta se citou "vendedor/consultor/status".
+  if (palavras.length >= 1 || mencionaPessoa) {
     return { tipo: "consultor", foco: focoHit.foco, nome };
   }
   return null;
